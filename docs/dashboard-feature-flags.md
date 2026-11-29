@@ -13,3 +13,15 @@ This lets the Dashboard control the seasonal availability without overwriting th
 The first time the 2026 event is available, the launcher shows a short introduction. That state is stored locally under `ninja-launcher:halloween-event:2026:intro-seen`; use a new event-specific key for a future seasonal introduction.
 
 Ambient sounds begin only after 45 seconds without launcher input. They stop immediately when the user interacts, when Minecraft starts, or when the launcher is no longer the focused visible window.
+
+## Christmas theme
+
+- Flag key: `christmas_theme`
+- Enabled: shows **Christmas theme** under **Settings → Appearance & accessibility**. The preference defaults to on, including for existing installations.
+- Disabled or missing: hides the toggle and removes all Christmas styling and decorations without overwriting the saved preference.
+- Appearance: evergreen surfaces, red accents, golden sidebar lights, and snowfall across every launcher menu. Home includes decorated trees, presents, a festive launch button, and a smooth 3D Christmas hat that follows the character’s head.
+- Christmas takes priority when both seasonal themes are enabled locally and remotely. Turning Christmas off restores Halloween if it is available and enabled.
+- The seasonal appearance uses a dark palette. Turning it off restores the selected Dark, Light, or System appearance.
+- The shared snow overlay does not intercept clicks or scrolling. Snow and lights respect the launcher's animation setting and the system's reduced-motion preference. No seasonal sounds are added.
+
+Add `christmas_theme` to the Dashboard's `configuration.enabledFeatures` to make the theme available; no date-based activation is performed locally.

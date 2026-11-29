@@ -21,6 +21,7 @@
     compact = false,
     interactive = true,
     showEffects = true,
+    christmasHat = false,
   }: {
     account: Account | null;
     rank: NetworkRank | null;
@@ -33,6 +34,7 @@
     compact?: boolean;
     interactive?: boolean;
     showEffects?: boolean;
+    christmasHat?: boolean;
   } = $props();
   let launchCue = 0;
   $effect(() => {
@@ -126,6 +128,23 @@
   $effect(() => {
     if (viewer && selectedModel)
       viewer.playerObject.skin.modelType = selectedModel === "classic" ? "default" : "slim";
+  });
+
+  $effect(() => {
+    const target = viewer;
+    if (!target || !christmasHat) return;
+    let cancelled = false;
+    let disposeHat: (() => void) | undefined;
+    void import("./christmasHat").then(({ createChristmasHat }) => {
+      if (cancelled || target.disposed) return;
+      const accessory = createChristmasHat();
+      target.playerObject.skin.head.add(accessory.object);
+      disposeHat = accessory.dispose;
+    });
+    return () => {
+      cancelled = true;
+      disposeHat?.();
+    };
   });
 
   onMount(() => {

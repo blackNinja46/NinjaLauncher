@@ -21,6 +21,7 @@ pub struct LauncherSettings {
     pub animations_enabled: bool,
     pub parallax_enabled: bool,
     pub halloween_theme_enabled: bool,
+    pub christmas_theme_enabled: bool,
     pub halloween_sounds_enabled: bool,
     pub check_for_updates: bool,
     pub discord_rich_presence: bool,
@@ -53,6 +54,7 @@ impl Default for LauncherSettings {
             animations_enabled: true,
             parallax_enabled: true,
             halloween_theme_enabled: true,
+            christmas_theme_enabled: true,
             halloween_sounds_enabled: true,
             check_for_updates: true,
             discord_rich_presence: true,
@@ -122,6 +124,7 @@ mod tests {
         assert!(settings.discord_rich_presence);
         assert!(!settings.share_anonymous_usage_data);
         assert!(settings.halloween_theme_enabled);
+        assert!(settings.christmas_theme_enabled);
         assert!(settings.halloween_sounds_enabled);
     }
 }

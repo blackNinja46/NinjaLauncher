@@ -18,6 +18,7 @@ export interface LauncherSettings {
   animationsEnabled: boolean;
   parallaxEnabled: boolean;
   halloweenThemeEnabled: boolean;
+  christmasThemeEnabled: boolean;
   halloweenSoundsEnabled: boolean;
   checkForUpdates: boolean;
   discordRichPresence: boolean;

@@ -285,11 +285,11 @@
             <img
               src={pack.iconUrl}
               alt=""
-              class="size-16 shrink-0 object-cover rounded-lg border border-cyan-300/15 bg-[#07335d]"
+              class="size-16 shrink-0 object-cover rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)]"
             />
           {:else}
             <div
-              class="grid size-16 shrink-0 place-items-center bg-[#07335d] text-xl font-black text-cyan-100"
+              class="grid size-16 shrink-0 place-items-center bg-[var(--color-icon-background)] text-xl font-black text-cyan-100"
             >
               {pack.title.slice(0, 1)}
             </div>

@@ -6,6 +6,7 @@
   import PlayerSkin from "$lib/components/account/PlayerSkin.svelte";
   import Icon from "$lib/components/ui/Icon.svelte";
   import VersionPicker from "$lib/components/launcher/VersionPicker.svelte";
+  import ChristmasScene from "$lib/components/launcher/ChristmasScene.svelte";
   import HalloweenScene from "$lib/components/launcher/HalloweenScene.svelte";
   import {
     hasNinjaPlus,
@@ -24,6 +25,7 @@
     account,
     networkRanks,
     halloweenTheme,
+    christmasTheme,
     halloweenSoundsEnabled,
     animationsEnabled,
     launching,
@@ -49,6 +51,7 @@
     account: Account | null;
     networkRanks: PlayerRanks | null;
     halloweenTheme: boolean;
+    christmasTheme: boolean;
     halloweenSoundsEnabled: boolean;
     animationsEnabled: boolean;
     launching: boolean;
@@ -199,7 +202,11 @@
   });
 </script>
 
-<section class:halloween-home={halloweenTheme} class="home-page group">
+<section
+  class:christmas-home={christmasTheme}
+  class:halloween-home={halloweenTheme}
+  class="home-page group"
+>
   <div class="relative h-[clamp(480px,calc(100vh-136px),574px)] px-5 sm:px-7">
     <div class="relative flex h-full flex-col items-center">
       {#if maintenanceActive}
@@ -348,6 +355,14 @@
       <div
         class="home-player-stage relative min-h-0 w-[clamp(420px,52%,560px)] flex-1 translate-y-3 pt-20"
       >
+        {#if christmasTheme}
+          <div
+            class="christmas-diorama pointer-events-none absolute -inset-x-20 bottom-0 top-8"
+            aria-hidden="true"
+          >
+            <ChristmasScene />
+          </div>
+        {/if}
         {#if halloweenTheme}
           <div
             class="halloween-diorama pointer-events-none absolute bottom-0 top-8"
@@ -357,7 +372,13 @@
           </div>
         {/if}
         <div class="relative z-10 size-full">
-          <PlayerSkin {account} {launching} rank={primaryRank} showNameTag={false} />
+          <PlayerSkin
+            {account}
+            {launching}
+            rank={primaryRank}
+            showNameTag={false}
+            christmasHat={christmasTheme}
+          />
         </div>
       </div>
 
@@ -402,6 +423,9 @@
                 ? 'is-locked'
                 : 'is-ready'} flex overflow-hidden rounded-[8px] border text-lg font-bold text-white"
         >
+          {#if christmasTheme}
+            <span class="christmas-button-snow" aria-hidden="true"></span>
+          {/if}
           {#if running}
             <button
               onclick={onstop}
@@ -1004,6 +1028,63 @@
     transform: none;
   }
 
+  .christmas-home .play-split.is-ready {
+    animation-name: christmas-launch-idle;
+    border-color: #f1d59b;
+    border-bottom-color: #772338;
+    background: linear-gradient(180deg, #df7180 0%, #bf3d55 48%, #922b43 100%);
+    box-shadow:
+      inset 0 1px 0 #fff1cc99,
+      inset 0 -4px 0 #68172f80,
+      0 4px 0 #53182a,
+      0 13px 30px #bd3c532e;
+    text-shadow: 0 1px 1px #55162b;
+  }
+
+  .christmas-home .play-split.is-ready:hover {
+    box-shadow:
+      inset 0 1px 0 #fff1ccbb,
+      inset 0 -4px 0 #68172f80,
+      0 5px 0 #53182a,
+      0 17px 36px #bd3c5355;
+  }
+
+  .christmas-home .play-split.is-launching {
+    border-color: #f1d59b;
+    background: linear-gradient(180deg, #469978, #23634c 55%, #174634);
+    box-shadow:
+      inset 0 1px 0 #e7ffed88,
+      inset 0 -4px 0 #123c2c,
+      0 4px 0 #0b2d21,
+      0 13px 30px #4bba8833;
+    text-shadow: 0 1px 1px #0b2d21;
+  }
+
+  .christmas-button-snow {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    height: 7px;
+    pointer-events: none;
+    background: #f1f7f2;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 45%,
+      94% 75%,
+      83% 40%,
+      72% 85%,
+      61% 45%,
+      49% 65%,
+      36% 35%,
+      24% 90%,
+      13% 50%,
+      4% 85%,
+      0 60%
+    );
+    filter: drop-shadow(0 1px 1px #ffffff55);
+  }
+
   .profile-menu {
     animation: profile-menu-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
     scrollbar-width: thin;
@@ -1113,6 +1194,16 @@
         0 4px 0 rgb(4 46 106 / 0.94),
         0 16px 36px rgb(59 157 245 / 0.38),
         0 0 0 1px rgb(129 220 255 / 0.2);
+    }
+  }
+
+  @keyframes christmas-launch-idle {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
     }
   }
 

@@ -10,7 +10,7 @@
 </script>
 
 <div
-  class="relative grid size-full place-items-center overflow-hidden bg-[#0a3b68] font-bold text-cyan-100 rounded-lg"
+  class="relative grid size-full place-items-center overflow-hidden bg-[var(--color-avatar-background)] font-bold text-cyan-100 rounded-lg"
 >
   <span aria-hidden="true">{account ? (account.username[0]?.toUpperCase() ?? "?") : "?"}</span>
   {#if account && !failed}

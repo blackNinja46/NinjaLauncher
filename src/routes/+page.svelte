@@ -9,6 +9,7 @@
   import WindowTitlebar from "$lib/components/layout/WindowTitlebar.svelte";
   import SkinsPage from "$lib/components/skins/SkinsPage.svelte";
   import HomePage from "$lib/components/launcher/HomePage.svelte";
+  import ChristmasSnow from "$lib/components/launcher/ChristmasSnow.svelte";
   import HalloweenIdleSounds from "$lib/components/launcher/HalloweenIdleSounds.svelte";
   import HalloweenIntroDialog from "$lib/components/launcher/HalloweenIntroDialog.svelte";
   import ModsPage from "$lib/components/mods/ModsPage.svelte";
@@ -80,6 +81,7 @@
     animationsEnabled: true,
     parallaxEnabled: true,
     halloweenThemeEnabled: true,
+    christmasThemeEnabled: true,
     halloweenSoundsEnabled: true,
     checkForUpdates: true,
     discordRichPresence: true,
@@ -100,7 +102,13 @@
   let halloweenThemeAvailable = $derived(
     clientBootstrap?.configuration.enabledFeatures.includes("halloween_theme") ?? false,
   );
-  let halloweenThemeActive = $derived(halloweenThemeAvailable && settings.halloweenThemeEnabled);
+  let christmasThemeAvailable = $derived(
+    clientBootstrap?.configuration.enabledFeatures.includes("christmas_theme") ?? false,
+  );
+  let christmasThemeActive = $derived(christmasThemeAvailable && settings.christmasThemeEnabled);
+  let halloweenThemeActive = $derived(
+    halloweenThemeAvailable && settings.halloweenThemeEnabled && !christmasThemeActive,
+  );
   const halloweenIntroStorageKey = "ninja-launcher:halloween-event:2026:intro-seen";
   let halloweenIntroOpen = $state(false);
   let halloweenIntroChecked = $state(false);
@@ -182,14 +190,15 @@
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const resolvedTheme =
       settings.theme === "system" ? (systemDark ? "dark" : "light") : settings.theme;
-    document.documentElement.dataset.theme = resolvedTheme;
+    document.documentElement.dataset.theme = christmasThemeActive ? "dark" : resolvedTheme;
     document.documentElement.classList.toggle("animations-disabled", !settings.animationsEnabled);
     document.documentElement.classList.toggle("parallax-disabled", !settings.parallaxEnabled);
     document.documentElement.classList.toggle("halloween-theme", halloweenThemeActive);
+    document.documentElement.classList.toggle("christmas-theme", christmasThemeActive);
   });
 
   $effect(() => {
-    if (loading || !settings.setupComplete || !halloweenThemeAvailable || halloweenIntroChecked)
+    if (loading || !settings.setupComplete || !halloweenThemeActive || halloweenIntroChecked)
       return;
     halloweenIntroChecked = true;
     halloweenIntroOpen = localStorage.getItem(halloweenIntroStorageKey) !== "seen";
@@ -1075,6 +1084,7 @@
     ? 'launcher-assembly'
     : ''} {showCustomTitlebar ? 'rounded-[12px] [.window-maximized_&]:rounded-none' : ''}"
 >
+  {#if christmasThemeActive}<ChristmasSnow animated={settings.animationsEnabled} />{/if}
   {#if showCustomTitlebar}<WindowTitlebar
       {notifications}
       {runningInstances}
@@ -1102,6 +1112,7 @@
       rank={networkRanks?.ranks.find((rank) => rank.primary) ?? networkRanks?.ranks[0] ?? null}
       {networkRanks}
       halloweenTheme={halloweenThemeActive}
+      christmasTheme={christmasThemeActive}
       modCount={!instance || instance.loader === "vanilla"
         ? null
         : instance.mods.length + (instance.modpack?.packMods.length ?? 0)}
@@ -1159,6 +1170,7 @@
                   bind:settings
                   {overview}
                   halloweenAvailable={halloweenThemeAvailable}
+                  christmasAvailable={christmasThemeAvailable}
                 />
               {:else if activePage === "modpacks"}<ModpacksPage
                   {versions}
@@ -1184,6 +1196,7 @@
                   signedIn={account !== null}
                   {networkRanks}
                   halloweenTheme={halloweenThemeActive}
+                  christmasTheme={christmasThemeActive}
                   halloweenSoundsEnabled={settings.halloweenSoundsEnabled}
                   animationsEnabled={settings.animationsEnabled}
                   {launching}

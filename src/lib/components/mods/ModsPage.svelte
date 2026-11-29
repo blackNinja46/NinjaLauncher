@@ -1179,7 +1179,7 @@
               {#if mod.iconUrl}<img
                   src={mod.iconUrl}
                   alt=""
-                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[#07335d] object-cover"
+                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)] object-cover"
                 />{:else}<div
                   class="grid size-11 shrink-0 place-items-center rounded-lg border border-cyan-300/15 bg-cyan-300/10 text-sm font-black uppercase text-cyan-100"
                 >
@@ -1230,7 +1230,7 @@
               {#if project?.iconUrl}<img
                   src={project.iconUrl}
                   alt=""
-                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[#07335d] object-cover"
+                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)] object-cover"
                 />{:else}<div
                   class="grid size-11 shrink-0 place-items-center border border-cyan-300/15 bg-cyan-300/10 rounded-lg text-sm font-black uppercase text-cyan-100"
                 >
@@ -1311,11 +1311,11 @@
                 <img
                   src={file.iconUrl}
                   alt=""
-                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[#07335d] object-cover"
+                  class="size-11 shrink-0 rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)] object-cover"
                 />
               {:else}
                 <span
-                  class="grid size-11 shrink-0 place-items-center border border-cyan-300/15 rounded-lg bg-cyan-300/[0.055] text-[#77bfe9]"
+                  class="grid size-11 shrink-0 place-items-center border border-cyan-300/15 rounded-lg bg-cyan-300/[0.055] text-[var(--color-text-secondary)]"
                 >
                   <Icon name={file.kind === "resourcepacks" ? "palette" : "shader"} size={17} />
                 </span>
@@ -1392,9 +1392,9 @@
               {#if project?.iconUrl}<img
                   src={project.iconUrl}
                   alt=""
-                  class="size-11 shrink-0 object-cover rounded-lg border border-cyan-300/15 bg-[#07335d]"
+                  class="size-11 shrink-0 object-cover rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)]"
                 />{:else}<div
-                  class="grid size-11 shrink-0 place-items-center rounded-lg border border-cyan-300/15 bg-[#07335d] text-sm font-black uppercase text-cyan-100"
+                  class="grid size-11 shrink-0 place-items-center rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)] text-sm font-black uppercase text-cyan-100"
                 >
                   {mod.name.slice(0, 1)}
                 </div>{/if}
@@ -1551,9 +1551,9 @@
           {#if mod.iconUrl}<img
               src={mod.iconUrl}
               alt=""
-              class="size-12 object-cover rounded-lg border border-cyan-300/15 bg-[#07335d]"
+              class="size-12 object-cover rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)]"
             />{:else}<div
-              class="grid size-12 shrink-0 place-items-center bg-[#0a3b68] text-lg font-bold text-cyan-100"
+              class="grid size-12 shrink-0 place-items-center bg-[var(--color-avatar-background)] text-lg font-bold text-cyan-100"
             >
               {mod.title[0]}
             </div>{/if}

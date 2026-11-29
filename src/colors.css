@@ -3,6 +3,9 @@
 
   /* One brand accent, derived from the launcher logo. */
   --color-primary: #3b9df5;
+  --color-icon-background: #07335d;
+  --color-avatar-background: #0a3b68;
+  --color-icon-background-deep: #031237;
 
   /* Compatibility aliases deliberately resolve to that single accent. */
   --color-brand-cyan: var(--color-primary);
@@ -146,4 +149,42 @@
   --color-brand-glow: rgba(255, 105, 18, 0.3);
   --color-cyan-glow: rgba(155, 92, 255, 0.18);
   --gradient-brand: linear-gradient(145deg, #ff9d2e 0%, #e56616 52%, #8a3ee8 135%);
+}
+
+:root.christmas-theme {
+  color-scheme: dark;
+  --color-primary: #d95d67;
+  --color-icon-background: #244638;
+  --color-avatar-background: #375c4b;
+  --color-icon-background-deep: #12271f;
+  --color-navy-1000: #060e0d;
+  --color-navy-950: #091512;
+  --color-navy-900: #0e1e19;
+  --color-navy-850: #12271f;
+  --color-navy-800: #183228;
+  --color-navy-700: #244638;
+  --color-navy-600: #375c4b;
+  --color-bg-canvas: #091512;
+  --color-bg-deep: #060e0d;
+  --color-section-background: rgb(14 30 25 / 0.94);
+  --color-surface-strong: rgb(9 21 18 / 0.96);
+  --color-surface-field: rgb(14 30 25 / 0.82);
+  --color-surface-field-hover: rgb(24 50 40 / 0.96);
+  --color-surface-subtle: rgb(173 224 200 / 0.065);
+  --color-surface-hover: rgb(173 224 200 / 0.11);
+  --color-surface-selected: rgb(173 224 200 / 0.15);
+  --color-overlay: rgb(6 14 13 / 0.94);
+  --color-border-subtle: rgb(173 224 200 / 0.1);
+  --color-border-default: rgb(173 224 200 / 0.18);
+  --color-border-strong: rgb(239 207 125 / 0.3);
+  --color-border-brand: rgb(217 93 103 / 0.48);
+  --color-text-primary: #f1f7f2;
+  --color-text-secondary: #c6dad0;
+  --color-text-muted: #93b0a2;
+  --color-text-faint: #718f80;
+  --color-brand-soft: rgb(217 93 103 / 0.12);
+  --color-brand-selection: rgb(217 93 103 / 0.3);
+  --color-brand-glow: rgb(217 93 103 / 0.24);
+  --color-cyan-glow: rgb(239 207 125 / 0.16);
+  --gradient-brand: linear-gradient(145deg, #df7079, #b83c50);
 }

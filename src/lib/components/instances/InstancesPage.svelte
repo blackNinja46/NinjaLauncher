@@ -477,7 +477,7 @@
     >
       <div class="flex items-center gap-3">
         <div
-          class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#031237] ring-1 ring-cyan-300/30"
+          class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-[var(--color-icon-background-deep)] ring-1 ring-cyan-300/30"
         >
           {#if installation.iconUrl}<img
               src={installation.iconUrl}
@@ -529,7 +529,7 @@
         ></div>{/if}
       <div class="flex items-center gap-2">
         <div
-          class="grid size-14 place-items-center overflow-hidden rounded-lg border border-cyan-300/15 bg-[#07335d] transition {selectedId ===
+          class="grid size-14 place-items-center overflow-hidden rounded-lg border border-cyan-300/15 bg-[var(--color-icon-background)] transition {selectedId ===
           instance.id
             ? 'ring-1 ring-cyan-300/55 border-[var(--color-border-brand)] shadow-[inset_0_0_28px_var(--color-brand-soft)]'
             : ''}"

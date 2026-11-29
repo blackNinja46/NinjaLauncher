@@ -20,10 +20,12 @@
     settings = $bindable(),
     overview,
     halloweenAvailable,
+    christmasAvailable,
   }: {
     settings: LauncherSettings;
     overview: LauncherOverview;
     halloweenAvailable: boolean;
+    christmasAvailable: boolean;
   } = $props();
   let saving = $state(false);
   let notice = $state("");
@@ -261,6 +263,14 @@
       <SettingRow title="Parallax background" description="Subtle ambient movement behind pages.">
         <Toggle bind:checked={settings.parallaxEnabled} label="Enable parallax background" />
       </SettingRow>
+      {#if christmasAvailable}
+        <SettingRow
+          title="Christmas theme"
+          description="Celebrate with evergreen colors, festive lights, and a snowy Christmas scene. Takes priority over Halloween when enabled."
+        >
+          <Toggle bind:checked={settings.christmasThemeEnabled} label="Enable Christmas theme" />
+        </SettingRow>
+      {/if}
       {#if halloweenAvailable}
         <SettingRow
           title="Halloween theme"

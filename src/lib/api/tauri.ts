@@ -46,6 +46,7 @@ const defaultSettings: LauncherSettings = {
   animationsEnabled: true,
   parallaxEnabled: true,
   halloweenThemeEnabled: true,
+  christmasThemeEnabled: true,
   halloweenSoundsEnabled: true,
   checkForUpdates: true,
   discordRichPresence: true,
